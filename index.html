@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sarita Business Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <button onclick="toggleDark()">🌙</button>
+</head>
+<body>
+
+<!-- 🌟 Splash Screen -->
+<div id="splash">
+  <img src="logo.png" width="100">
+  <h2>Sarita Business Manager</h2>
+</div>
+
+<!-- 🔝 Header -->
+<div class="header">
+  <h2 id="title">Select Business</h2>
+</div>
+
+<!-- 🏢 Business Selector -->
+<div class="business-tabs">
+  <button onclick="openBusiness('Sarita Cold Drink')">🥤Sarita Cold Drink</button>
+  <button onclick="openBusiness('Sarita General Store')">🛒Sarita General Store</button>
+  <button onclick="openBusiness('Sarita Kokani Mewa')">🍬Sarita Kokani Mewa</button>
+</div>
+
+<!-- 📱 App -->
+<div id="app" class="hidden">
+
+  <!-- Inputs -->
+  <div class="card">
+    <input type="date" id="date">
+    <input type="number" id="income" placeholder="Income">
+    <input type="number" id="expense" placeholder="Expense">
+    <input type="text" id="note" placeholder="Note">
+  </div>
+
+  <!-- Floating Add Button -->
+  <button class="fab" onclick="addRecord()">＋</button>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button onclick="showMonthlyReport()">📊Monthly Report</button>
+    <button onclick="downloadPDF()">📄Download PDF</button>
+    <button onclick="exportData()">⬇Export Data</button>
+    <input type="file" onchange="importData(event)">
+  </div>
+
+  <!-- Summary -->
+  <div class="card">
+    <h3 id="summary"></h3>
+  </div>
+
+  <!-- Records -->
+  <ul id="list"></ul>
+
+  <!-- Chart -->
+  <div class="card">
+    <canvas id="chart"></canvas>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
